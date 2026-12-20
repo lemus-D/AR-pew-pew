@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <title>AR Pew Pew</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Camera feed + detection overlay (always behind everything) -->
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="overlay"></canvas>
+
+  <!-- ===== MENU ===== -->
+  <section id="screen-menu" class="screen active">
+    <div class="panel">
+      <h1>AR PEW PEW</h1>
+      <p class="sub">Point. Tap. Eliminate.</p>
+      <label>Callsign <input id="in-name" maxlength="12" placeholder="Player" autocomplete="off"></label>
+      <button id="btn-host" class="primary">Host game</button>
+      <div class="row">
+        <input id="in-room" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off">
+        <button id="btn-join">Join</button>
+      </div>
+      <button id="btn-practice" class="ghost">Solo practice</button>
+      <p id="menu-msg" class="msg"></p>
+      <p class="fine">Needs camera access. All players should be online for the first connection; on the same WiFi, traffic then usually goes phone-to-phone.</p>
+    </div>
+  </section>
+
+  <!-- ===== LOBBY ===== -->
+  <section id="screen-lobby" class="screen">
+    <div class="panel">
+      <h2>Room <span id="lobby-code" class="code">----</span></h2>
+      <button id="btn-share" class="ghost small">Copy invite link</button>
+      <div id="host-settings" class="hidden">
+        <label>Mode
+          <select id="sel-mode">
+            <option value="1v1">1v1</option>
+            <option value="ffa">Free-for-all</option>
+            <option value="teams">Teams</option>
+          </select>
+        </label>
+        <label>Kill limit <input id="in-limit" type="number" min="1" max="99" value="10"></label>
+      </div>
+      <p id="lobby-mode" class="sub"></p>
+      <label>My shirt color <select id="sel-color"></select></label>
+      <label id="team-row" class="hidden">My team
+        <select id="sel-team"><option value="0">Alpha</option><option value="1">Bravo</option></select>
+      </label>
+      <ul id="lobby-players" class="plist"></ul>
+      <p id="lobby-warn" class="msg"></p>
+      <p id="lobby-status" class="sub"></p>
+      <button id="btn-start" class="primary hidden">Start match</button>
+      <button id="btn-leave" class="ghost small">Leave</button>
+    </div>
+  </section>
+
+  <!-- ===== GAME HUD ===== -->
+  <section id="screen-game" class="screen hud">
+    <div id="dmg-vignette"></div>
+    <div id="dmg-flash"></div>
+
+    <div id="hud-top">
+      <div id="hud-score"></div>
+      <div id="killfeed"></div>
+    </div>
+
+    <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+    <div id="target-name"></div>
+
+    <div id="hud-bottom">
+      <div id="hp-box">
+        <div id="hp-num">100</div>
+        <div id="hp-bar"><div id="hp-fill"></div></div>
+      </div>
+      <div id="ammo-box">
+        <div id="ammo-num"><span id="ammo-cur">10</span><small>/<span id="ammo-max">10</span></small></div>
+        <div id="reload-hint"></div>
+      </div>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-board" class="hudbtn">☰</button>
+      <button id="btn-reload" class="hudbtn">R</button>
+    </div>
+
+    <div id="model-status" class="toast"></div>
+    <div id="center-msg"></div>
+
+    <div id="death" class="hidden">
+      <h2>ELIMINATED</h2>
+      <p id="death-by"></p>
+      <p id="death-timer"></p>
+      <p id="death-seen"></p>
+    </div>
+
+    <div id="board" class="hidden">
+      <div class="panel">
+        <h2>Scoreboard</h2>
+        <table id="board-table"></table>
+        <button id="btn-board-close">Close</button>
+        <button id="btn-quit" class="ghost small">Quit match</button>
+      </div>
+    </div>
+
+    <div id="end" class="hidden">
+      <div class="panel">
+        <h2 id="end-title"></h2>
+        <table id="end-table"></table>
+        <button id="btn-lobby" class="primary hidden">Back to lobby</button>
+        <p id="end-wait" class="sub"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="vendor/tf.min.js"></script>
+  <script src="vendor/coco-ssd.min.js"></script>
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
